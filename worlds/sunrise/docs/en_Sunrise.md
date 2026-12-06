@@ -22,6 +22,7 @@ Nessus and Io.
 
 ## Is it playable?
 
-Not yet. This world generates seeds, but there is no Sunrise client: the game cannot yet send
-checks or receive items. Many SunriseMissions scripts are early drafts, so some checks may not be
-completable in game even once the client exists.
+Partly. The Sunrise Client sends checks when the game reports a mission completed, a Lost Sector
+cleared or a public event won, and gear items are granted from item hashes you supply. Destination
+and subclass items are recorded but do not lock anything in game yet. Many SunriseMissions scripts
+are early drafts, so some checks may not be completable in game.

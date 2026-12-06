@@ -1,10 +1,23 @@
 from collections.abc import Mapping
 from typing import Any, ClassVar
 
+import settings
 from worlds.AutoWorld import World
 
 from . import data, items, locations, regions, rules, web_world
 from . import options as sunrise_options
+
+
+class SunriseSettings(settings.Group):
+    class SunriseDirectory(settings.OptionalUserFolderPath):
+        """
+        The Sunrise folder, <Destiny 2>/bin/x64/Sunrise. The Sunrise Client exchanges files with
+        the game in its archipelago folder.
+        """
+
+        description = "Sunrise folder"
+
+    sunrise_directory: SunriseDirectory = SunriseDirectory("")
 
 
 class SunriseWorld(World):
@@ -17,6 +30,7 @@ class SunriseWorld(World):
     web = web_world.SunriseWebWorld()
     options_dataclass = sunrise_options.SunriseOptions
     options: sunrise_options.SunriseOptions
+    settings: ClassVar[SunriseSettings]
 
     location_name_to_id = locations.LOCATION_NAME_TO_ID
     item_name_to_id = items.ITEM_NAME_TO_ID

@@ -212,6 +212,35 @@ def public_event_location_name(event: PublicEvent) -> str:
     return f"{DESTINATION_SHORT_NAMES[event.destination]} Public Event: {event.name}"
 
 
+# Milestones: the keys the Sunrise bridge reports, `<script stem>/<name>`. A mission reports
+# `complete` from `context:complete_mission{}`; freeroam scripts report the others.
+COMPLETE_MILESTONE = "complete"
+
+FREEROAM_SCRIPTS = {destination.name: destination.freeroam for destination in DESTINATIONS}
+
+
+def activity_milestone(activity: Activity) -> str:
+    return f"{activity.script}/{COMPLETE_MILESTONE}"
+
+
+def lost_sector_milestone(sector: LostSector) -> str:
+    return f"{FREEROAM_SCRIPTS[sector.destination]}/lost_sector/{sector.region_index}"
+
+
+def public_event_milestone(event: PublicEvent) -> str:
+    return f"{FREEROAM_SCRIPTS[event.destination]}/public_event/{event.module}"
+
+
+# Unlock keys the client sends for progression items. Sunrise records them; gating destinations
+# and subclasses on them is game-side work still to come.
+def destination_unlock_key(destination: str) -> str:
+    return "destination." + destination.lower().replace(" ", "_")
+
+
+def subclass_unlock_key(subclass: str) -> str:
+    return "subclass." + subclass.split()[0].lower()
+
+
 # Items. Grants resolve on the game side: the client maps each item to a Sunrise grant
 # (GrantItemOperation for gear, an unlock flag for access and subclasses).
 SUBCLASSES = ("Arc Subclass", "Solar Subclass", "Void Subclass")
